@@ -2,615 +2,1066 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SUTD | ISTD CDLP</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg: #080b14;
-            --surface: #111827;
-            --text: #f3f4f6;
-            --muted: #9ca3af;
-            --accent: #8b5cf6;
-            --cyan: #22d3ee;
-            --border: rgba(255,255,255,0.12);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: 'DM Sans', sans-serif;
-            overflow-x: hidden;
-        }
-
-        /* NAVIGATION */
-
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 7%;
-            background: rgba(8,11,20,0.8);
-            backdrop-filter: blur(15px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .logo span {
-            color: var(--cyan);
-        }
-
-        nav ul {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-
-        nav a {
-            color: var(--muted);
-            text-decoration: none;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--cyan);
-        }
-
-        /* HERO */
-
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 120px 10% 80px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(139,92,246,0.25), transparent 70%);
-            top: -100px;
-            right: -100px;
-            pointer-events: none;
-        }
-
-        .tag {
-            color: var(--cyan);
-            font-size: 13px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 25px;
-        }
-
-        h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(48px, 8vw, 100px);
-            line-height: 1.05;
-            max-width: 900px;
-        }
-
-        h1 span {
-            background: linear-gradient(90deg, #a78bfa, #22d3ee);
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-
-        .hero p {
-            margin-top: 30px;
-            color: var(--muted);
-            font-size: 18px;
-            line-height: 1.8;
-            max-width: 600px;
-        }
-
-        .buttons {
-            display: flex;
-            gap: 15px;
-            margin-top: 40px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 14px 25px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .primary {
-            background: var(--accent);
-            color: white;
-        }
-
-        .primary:hover {
-            background: #7c3aed;
-            transform: translateY(-3px);
-        }
-
-        .secondary {
-            border: 1px solid var(--border);
-            color: white;
-        }
-
-        .secondary:hover {
-            border-color: var(--cyan);
-            transform: translateY(-3px);
-        }
-
-        .scroll {
-            margin-top: 70px;
-            color: var(--muted);
-            font-size: 12px;
-            letter-spacing: 2px;
-        }
-
-        /* SECTIONS */
-
-        section {
-            padding: 110px 10%;
-        }
-
-        .section-label {
-            color: var(--cyan);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-size: 12px;
-            margin-bottom: 20px;
-        }
-
-        h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(32px, 5vw, 55px);
-            margin-bottom: 25px;
-        }
-
-        .intro {
-            color: var(--muted);
-            font-size: 17px;
-            line-height: 1.8;
-            max-width: 750px;
-        }
-
-        /* CARDS */
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-top: 50px;
-        }
-
-        .card {
-            background: var(--surface);
-            padding: 35px;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-7px);
-            border-color: var(--accent);
-        }
-
-        .card .number {
-            color: var(--cyan);
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 35px;
-            margin-bottom: 25px;
-        }
-
-        .card h3 {
-            font-size: 21px;
-            margin-bottom: 15px;
-        }
-
-        .card p {
-            color: var(--muted);
-            line-height: 1.7;
-        }
-
-        /* PROJECT HIGHLIGHT */
-
-        .highlight {
-            background: linear-gradient(135deg, #17152b, #101c2c);
-            border: 1px solid var(--border);
-            border-radius: 25px;
-            padding: 60px;
-            margin-top: 40px;
-        }
-
-        .highlight p {
-            color: var(--muted);
-            line-height: 1.8;
-            max-width: 700px;
-        }
-
-        .highlight h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 32px;
-            margin-bottom: 20px;
-        }
-
-        /* PROCESS */
-
-        .timeline {
-            margin-top: 50px;
-            border-left: 1px solid var(--accent);
-            padding-left: 35px;
-        }
-
-        .step {
-            position: relative;
-            margin-bottom: 45px;
-        }
-
-        .step::before {
-            content: "";
-            position: absolute;
-            left: -42px;
-            top: 5px;
-            width: 12px;
-            height: 12px;
-            background: var(--cyan);
-            border-radius: 50%;
-            box-shadow: 0 0 15px var(--cyan);
-        }
-
-        .step h3 {
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-
-        .step p {
-            color: var(--muted);
-            line-height: 1.8;
-        }
-
-        /* TEAM */
-
-        .team-card {
-            text-align: center;
-        }
-
-        .avatar {
-            width: 75px;
-            height: 75px;
-            display: grid;
-            place-items: center;
-            margin: 0 auto 25px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), var(--cyan));
-            font-size: 25px;
-            font-weight: 700;
-        }
-
-        .team-card h3 {
-            margin-bottom: 8px;
-        }
-
-        .team-card p {
-            font-size: 14px;
-        }
-
-        /* END */
-
-        .ending {
-            text-align: center;
-            background: radial-gradient(circle at center, #17152b, var(--bg) 70%);
-        }
-
-        .ending h2 {
-            font-size: clamp(40px, 7vw, 75px);
-        }
-
-        .ending p {
-            color: var(--muted);
-            margin-bottom: 35px;
-        }
-
-        footer {
-            padding: 30px 10%;
-            text-align: center;
-            color: var(--muted);
-            font-size: 12px;
-            border-top: 1px solid var(--border);
-        }
-
-        /* ANIMATION */
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s, transform 0.8s;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 800px) {
-            nav {
-                padding: 18px 5%;
-            }
-
-            nav ul {
-                gap: 12px;
-            }
-
-            nav a {
-                font-size: 11px;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            section {
-                padding: 80px 7%;
-            }
-
-            .highlight {
-                padding: 35px;
-            }
-
-            .hero {
-                padding-left: 7%;
-                padding-right: 7%;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Team | Project Website</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #101410;
+    --card: #1a211b;
+    --text: #f0f1e9;
+    --muted: #a4b0a1;
+    --accent: #b6ed78;
+    --accent2: #d8ffad;
+    --border: rgba(255,255,255,0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.15;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+section {
+    padding: 110px 8%;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(16,20,16,0.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding-top: 140px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    max-width: 950px;
+    letter-spacing: -5px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    max-width: 600px;
+    color: var(--muted);
+    margin-top: 30px;
+    font-size: 1.15rem;
+}
+
+.hero-bottom {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #101410;
+    padding: 14px 26px;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    background: var(--accent2);
+}
+
+.secondary-btn {
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 14px 26px;
+    border-radius: 50px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    letter-spacing: -3px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 400px;
+}
+
+.tag {
+    color: var(--accent);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+/* ABOUT */
+
+.about {
+    background: #171d17;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.about-photo {
+    height: 480px;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.about-photo img {
+    height: 100%;
+    transition: transform 0.7s;
+}
+
+.about-photo:hover img {
+    transform: scale(1.05);
+}
+
+.about-text h3 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+.about-text p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+/* TEAM */
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.profile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.35s;
+}
+
+.profile:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+}
+
+.profile-photo {
+    height: 320px;
+    background: #303a2f;
+    overflow: hidden;
+}
+
+.profile-photo img {
+    height: 100%;
+    transition: 0.5s;
+}
+
+.profile:hover img {
+    transform: scale(1.04);
+}
+
+.profile-info {
+    padding: 25px;
+}
+
+.profile-info h3 {
+    font-size: 1.5rem;
+}
+
+.role {
+    color: var(--accent);
+    font-size: 0.85rem;
+    margin: 8px 0 15px;
+}
+
+.profile-info p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* ACTIVITIES */
+
+.activities {
+    background: #171d17;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.activity-card {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #303a2f;
+}
+
+.activity-card img {
+    height: 100%;
+    opacity: 0.65;
+    transition: 0.6s;
+}
+
+.activity-card:hover img {
+    transform: scale(1.06);
+    opacity: 0.4;
+}
+
+.activity-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 35px;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+}
+
+.activity-content h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.activity-content p {
+    color: #d0d7cc;
+}
+
+/* PROBLEMS */
+
+.problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.problem-card {
+    padding: 40px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--card);
+}
+
+.problem-card .number {
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+.problem-card h3 {
+    font-size: 1.8rem;
+    margin: 20px 0;
+}
+
+.problem-card p {
+    color: var(--muted);
+}
+
+.solution {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.solution strong {
+    color: var(--accent);
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* GALLERY */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery-item {
+    height: 260px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #303a2f;
+}
+
+.gallery-item img {
+    height: 100%;
+    transition: 0.5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.06);
+}
+
+/* VIDEO */
+
+.video-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #1a211b;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.video-box iframe,
+.video-box video {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Photo-to-text reveal */
+
+.story {
+    position: relative;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    padding: 100px 8%;
+}
+
+.story img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    opacity: 0.5;
+    transition: opacity 1.5s, transform 2s;
+}
+
+.story::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(16,20,16,0.2),
+        rgba(16,20,16,0.95)
+    );
+}
+
+.story-text {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+}
+
+.story-text h2 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    margin-bottom: 25px;
+}
+
+.story-text p {
+    color: var(--muted);
+    font-size: 1.2rem;
+}
+
+.story .reveal {
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.story .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.story.visible img {
+    opacity: 0.22;
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 60px 8%;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    color: var(--muted);
+}
+
+footer h2 {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+    section {
+        padding: 80px 6%;
+    }
+
+    .navbar {
+        padding: 18px 6%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        padding: 25px 6%;
+        background: #101410;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .about-grid,
+    .activity-grid,
+    .problem-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: start;
+    }
+
+    .about-photo {
+        height: 350px;
+    }
+
+    .activity-card {
+        height: 350px;
+    }
+}
+
+@media(max-width: 550px) {
+    .team-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-photo {
+        height: 350px;
+    }
+
+    .gallery-item {
+        height: 300px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-    <nav>
-        <div class="logo">SUTD <span>/ ISTD</span></div>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#problem">Problem</a></li>
-            <li><a href="#solution">Solution</a></li>
-            <li><a href="#process">Process</a></li>
-            <li><a href="#team">Team</a></li>
-        </ul>
-    </nav>
+<!-- NAVIGATION -->
 
-    <header class="hero">
-        <div class="tag">SUTD · ISTD · Computing & Design</div>
+<nav class="navbar">
+    <a href="#home" class="logo">OUR<span>TEAM.</span></a>
 
-        <h1>
-            Designing<br>
-            <span>What's Next.</span>
-        </h1>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#problems">Solutions</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="eyebrow reveal">
+        A TEAM. A VISION. A JOURNEY.
+    </div>
+
+    <h1 class="reveal">
+        Together,<br>
+        we make <span>things happen.</span>
+    </h1>
+
+    <p class="reveal">
+        Welcome to our team's corner of the internet.
+        Discover who we are, what we do, and how we
+        turn challenges into opportunities.
+    </p>
+
+    <div class="hero-bottom reveal">
+        <a href="#about" class="btn">Discover our story ↗</a>
+        <a href="#team" class="secondary-btn">Meet the team</a>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="section-heading reveal">
+        <div>
+            <div class="tag">01 / WHO WE ARE</div>
+            <h2>More than<br>a team.</h2>
+        </div>
 
         <p>
-            A showcase of our journey through the
-            SUTD ISTD Computing and Design Learning Programme.
-            Exploring ideas, solving problems, and building something meaningful.
+            Replace this paragraph with your team's introduction,
+            vision, mission, and what makes you unique.
         </p>
+    </div>
 
-        <div class="buttons">
-            <a href="#about" class="btn primary">Explore Our Project ↗</a>
-            <a href="#team" class="btn secondary">Meet The Team</a>
+    <div class="about-grid">
+
+        <div class="about-photo reveal">
+            <img src="images/team.jpg" alt="Our team together">
         </div>
 
-        <div class="scroll">SCROLL TO EXPLORE ↓</div>
-    </header>
+        <div class="about-text reveal">
+            <div class="tag">OUR STORY</div>
 
-    <section id="about" class="reveal">
-        <div class="section-label">01 / Introduction</div>
-        <h2>Our Project</h2>
+            <h3>Different minds.<br>One shared purpose.</h3>
 
-        <p class="intro">
-            [Introduce your project here. What are you creating?
-            What inspired your team? What do you hope to achieve?]
-        </p>
-
-        <div class="grid">
-            <div class="card">
-                <div class="number">01</div>
-                <h3>Our Mission</h3>
-                <p>[What is the main goal of your project?]</p>
-            </div>
-
-            <div class="card">
-                <div class="number">02</div>
-                <h3>Our Vision</h3>
-                <p>[What would you like your project to achieve in the future?]</p>
-            </div>
-
-            <div class="card">
-                <div class="number">03</div>
-                <h3>Our Approach</h3>
-                <p>[How are computing and design helping you solve this problem?]</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="problem" class="reveal">
-        <div class="section-label">02 / The Challenge</div>
-        <h2>Why Does This Matter?</h2>
-
-        <p class="intro">
-            Every meaningful innovation begins with a problem worth solving.
-            Here's the challenge our team set out to tackle.
-        </p>
-
-        <div class="highlight">
-            <h3>[Your Problem Statement]</h3>
             <p>
-                [Describe the problem, who it affects, why existing solutions
-                may be insufficient, and why your team decided to address it.]
+                Write about how your team came together,
+                what inspired your project, and what you
+                hope to accomplish.
             </p>
-        </div>
-    </section>
 
-    <section id="solution" class="reveal">
-        <div class="section-label">03 / Our Solution</div>
-        <h2>From Idea to Innovation</h2>
-
-        <p class="intro">
-            We transformed our initial idea into a solution through
-            experimentation, design, and computational thinking.
-        </p>
-
-        <div class="grid">
-            <div class="card">
-                <div class="number">✦</div>
-                <h3>Concept</h3>
-                <p>[Explain your initial idea and the key features.]</p>
-            </div>
-
-            <div class="card">
-                <div class="number">⌘</div>
-                <h3>Technology</h3>
-                <p>[Explain the programming languages, tools, or systems used.]</p>
-            </div>
-
-            <div class="card">
-                <div class="number">◎</div>
-                <h3>Impact</h3>
-                <p>[Explain how your solution helps users or improves the situation.]</p>
-            </div>
-        </div>
-
-        <div class="highlight">
-            <h3>Our Prototype</h3>
             <p>
-                [Insert a screenshot, photograph, demo link, or explanation
-                of your finished prototype here.]
+                Describe your team's values, working style,
+                or the goals you are working towards.
             </p>
+
+            <a href="#team" class="btn">Meet everyone ↗</a>
         </div>
-    </section>
 
-    <section id="process" class="reveal">
-        <div class="section-label">04 / Our Journey</div>
-        <h2>Building. Testing. Improving.</h2>
+    </div>
 
-        <p class="intro">
-            Our learning journey was about more than just the final product.
-            It was about discovering what works and learning from what doesn't.
-        </p>
+</section>
 
-        <div class="timeline">
-            <div class="step">
-                <h3>01 — Research & Ideation</h3>
-                <p>[How did we identify the problem and brainstorm ideas?]</p>
-            </div>
+<!-- TEAM PROFILES -->
 
-            <div class="step">
-                <h3>02 — Design & Development</h3>
-                <p>[How did we turn our ideas into a working prototype?]</p>
-            </div>
+<section id="team">
 
-            <div class="step">
-                <h3>03 — Testing & Iteration</h3>
-                <p>[What did we test? What feedback did we receive?]</p>
-            </div>
-
-            <div class="step">
-                <h3>04 — Final Outcome</h3>
-                <p>[What did we accomplish, and what would we improve next?]</p>
-            </div>
+    <div class="section-heading reveal">
+        <div>
+            <div class="tag">02 / THE PEOPLE</div>
+            <h2>Meet the<br>team.</h2>
         </div>
-    </section>
-
-    <section id="team" class="reveal">
-        <div class="section-label">05 / The People Behind It</div>
-        <h2>Meet Our Team</h2>
-
-        <p class="intro">
-            Different perspectives. Shared curiosity.
-            One team working towards a common goal.
-        </p>
-
-        <div class="grid">
-            <div class="card team-card">
-                <div class="avatar">A</div>
-                <h3>[Member 1]</h3>
-                <p>[Role / Contribution]</p>
-            </div>
-
-            <div class="card team-card">
-                <div class="avatar">B</div>
-                <h3>[Member 2]</h3>
-                <p>[Role / Contribution]</p>
-            </div>
-
-            <div class="card team-card">
-                <div class="avatar">C</div>
-                <h3>[Member 3]</h3>
-                <p>[Role / Contribution]</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="ending reveal">
-        <div class="section-label">06 / The Future</div>
-        <h2>And this is<br><span>just the beginning.</span></h2>
 
         <p>
-            Thank you for exploring our journey.
+            The people behind the ideas, the effort,
+            and everything that makes this project possible.
+        </p>
+    </div>
+
+    <div class="team-grid">
+
+        <!-- PROFILE 1 -->
+
+        <article class="profile reveal">
+
+            <div class="profile-photo">
+                <img src="images/member1.jpg" alt="Member 1">
+            </div>
+
+            <div class="profile-info">
+                <h3>Member One</h3>
+                <div class="role">Team Leader</div>
+                <p>
+                    Write a short introduction about this member,
+                    their role, strengths, and contributions.
+                </p>
+            </div>
+
+        </article>
+
+        <!-- PROFILE 2 -->
+
+        <article class="profile reveal">
+
+            <div class="profile-photo">
+                <img src="images/member2.jpg" alt="Member 2">
+            </div>
+
+            <div class="profile-info">
+                <h3>Member Two</h3>
+                <div class="role">Research & Development</div>
+                <p>
+                    Add this person's introduction,
+                    interests, responsibilities, and contributions.
+                </p>
+            </div>
+
+        </article>
+
+        <!-- PROFILE 3 -->
+
+        <article class="profile reveal">
+
+            <div class="profile-photo">
+                <img src="images/member3.jpg" alt="Member 3">
+            </div>
+
+            <div class="profile-info">
+                <h3>Member Three</h3>
+                <div class="role">Design & Media</div>
+                <p>
+                    Introduce this member and describe
+                    what they bring to the team.
+                </p>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- PHOTO TO WORDS STORY -->
+
+<section class="story reveal">
+
+    <img src="images/our-journey.jpg" alt="A moment from our journey">
+
+    <div class="story-text reveal">
+        <div class="tag">OUR JOURNEY</div>
+
+        <h2>Every great idea starts somewhere.</h2>
+
+        <p>
+            Replace this with a meaningful quote,
+            a reflection, or an important moment
+            from your team's journey.
+        </p>
+    </div>
+
+</section>
+
+<!-- ACTIVITIES -->
+
+<section class="activities" id="activities">
+
+    <div class="section-heading reveal">
+        <div>
+            <div class="tag">03 / WHAT WE DO</div>
+            <h2>Our activities.</h2>
+        </div>
+
+        <p>
+            A look at the things we've done,
+            the experiences we've shared,
+            and the progress we've made.
+        </p>
+    </div>
+
+    <div class="activity-grid">
+
+        <article class="activity-card reveal">
+            <img src="images/activity1.jpg" alt="Activity 1">
+
+            <div class="activity-content">
+                <div class="tag">ACTIVITY 01</div>
+                <h3>Our first milestone</h3>
+                <p>
+                    Describe an activity, workshop,
+                    event, or achievement.
+                </p>
+            </div>
+        </article>
+
+        <article class="activity-card reveal">
+            <img src="images/activity2.jpg" alt="Activity 2">
+
+            <div class="activity-content">
+                <div class="tag">ACTIVITY 02</div>
+                <h3>Learning together</h3>
+                <p>
+                    Add details about another activity
+                    and what your team learnt.
+                </p>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- PROBLEMS AND SOLUTIONS -->
+
+<section id="problems">
+
+    <div class="section-heading reveal">
+        <div>
+            <div class="tag">04 / OUR CHALLENGES</div>
+            <h2>Problems.<br>Possibilities.</h2>
+        </div>
+
+        <p>
+            Every challenge is an opportunity
+            to think differently and improve.
+        </p>
+    </div>
+
+    <div class="problem-grid">
+
+        <article class="problem-card reveal">
+
+            <div class="number">CHALLENGE 01</div>
+
+            <h3>What was the problem?</h3>
+
+            <p>
+                Describe a difficulty, obstacle,
+                or issue that your team encountered.
+            </p>
+
+            <div class="solution">
+                <strong>OUR SOLUTION ↗</strong>
+
+                <p>
+                    Explain how you addressed the problem,
+                    what you changed, and what you learnt.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="problem-card reveal">
+
+            <div class="number">CHALLENGE 02</div>
+
+            <h3>Another challenge</h3>
+
+            <p>
+                Write about another issue
+                or setback your team faced.
+            </p>
+
+            <div class="solution">
+                <strong>OUR SOLUTION ↗</strong>
+
+                <p>
+                    Describe the solution,
+                    your reasoning, and the outcome.
+                </p>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- VIDEO -->
+
+<section class="activities">
+
+    <div class="section-heading reveal">
+        <div>
+            <div class="tag">05 / WATCH OUR STORY</div>
+            <h2>Beyond words.</h2>
+        </div>
+
+        <p>
+            Some moments are better experienced
+            than explained.
+        </p>
+    </div>
+
+    <div class="video-box reveal">
+
+        <!--
+        OPTION A: YouTube video
+        Replace VIDEO_ID with your YouTube video's ID.
+        Example: https://www.youtube.com/watch?v=abc123
+        The ID would be abc123.
+
+        OPTION B: Your own video
+        Remove the iframe and uncomment the video tag below.
+        Put your video file in images/ or a videos/ folder.
+        -->
+
+        <iframe
+            src="https://www.youtube.com/embed/VIDEO_ID"
+            title="Our team video"
+            allowfullscreen>
+        </iframe>
+
+        <!--
+        <video controls poster="images/video-cover.jpg">
+            <source src="videos/our-video.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
+        -->
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+    <div class="section-heading reveal">
+        <div>
+            <div class="tag">06 / MOMENTS CAPTURED</div>
+            <h2>Our gallery.</h2>
+        </div>
+
+        <p>
+            A collection of moments,
+            memories, and things worth remembering.
+        </p>
+    </div>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item reveal">
+            <img src="images/photo1.jpg" alt="Gallery photo 1">
+        </div>
+
+        <div class="gallery-item reveal">
+            <img src="images/photo2.jpg" alt="Gallery photo 2">
+        </div>
+
+        <div class="gallery-item reveal">
+            <img src="images/photo3.jpg" alt="Gallery photo 3">
+        </div>
+
+        <div class="gallery-item reveal">
+            <img src="images/photo4.jpg" alt="Gallery photo 4">
+        </div>
+
+        <div class="gallery-item reveal">
+            <img src="images/photo5.jpg" alt="Gallery photo 5">
+        </div>
+
+        <div class="gallery-item reveal">
+            <img src="images/photo6.jpg" alt="Gallery photo 6">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ENDING STORY -->
+
+<section class="story reveal">
+
+    <img src="images/final-photo.jpg" alt="Our team">
+
+    <div class="story-text reveal">
+
+        <div class="tag">THE END? NOT REALLY.</div>
+
+        <h2>We are just getting started.</h2>
+
+        <p>
+            Add a final reflection, a message,
+            or your team's vision for the future.
         </p>
 
-        <a href="#about" class="btn primary">Back to the Beginning ↑</a>
-    </section>
+    </div>
 
-    <footer>
-        SUTD · ISTD Computing and Design Learning Programme
-        <br><br>
-        Designed & Developed by [Your Team Name] · 2026
-    </footer>
+</section>
 
-    <script>
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                }
-            });
-        }, {
-            threshold: 0.15
-        });
+<!-- FOOTER -->
 
-        document.querySelectorAll(".reveal").forEach(section => {
-            observer.observe(section);
-        });
-    </script>
+<footer>
+
+    <div>
+        <h2>OUR TEAM.</h2>
+        <p>Made with purpose, together.</p>
+    </div>
+
+    <div>
+        <p>© 2026 Your Team Name</p>
+        <p>All ideas. All effort. All of us.</p>
+    </div>
+
+</footer>
+
+<script>
+
+// Mobile navigation
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("open");
+}
+
+// Close menu after clicking a link
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("open");
+    });
+});
+
+// Scroll reveal animations
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
 
 </body>
 </html>
+
