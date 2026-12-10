@@ -5,6 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Team 2 | Activities & Milestones</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Clean 3-column layout for text-only milestone cards */
+    .text-activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin: 48px 0;
+    }
+
+    .text-activity-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .text-activity-card h2 {
+      margin: 8px 0 12px 0;
+      font-size: 1.35rem;
+    }
+
+    /* Keeps the two JetArm photos clean and aligned */
+    .activity-media-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .activity-media-group img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+  </style>
 </head>
 <body>
 
@@ -28,9 +67,9 @@
     </section>
 
     <section class="section activity-list">
-      <!-- ACTIVITY 1 -->
+      <!-- ACTIVITY 1 (WITH IMAGE) -->
       <article class="activity reveal">
-        <img src="images/bigrobot.jpg" alt="Physical AI and cloud robotics demonstration">
+        <img src="bigrobot.jpg" alt="Physical AI and cloud robotics demonstration">
         <div>
           <p class="eyebrow">ACTIVITY 01 • DAY 01</p>
           <h2>Physical AI & Cloud Robotics Infrastructure</h2>
@@ -38,27 +77,30 @@
         </div>
       </article>
 
-      <!-- ACTIVITY 2 (TEXT ONLY) -->
-      <article class="activity reveal" style="grid-template-columns: 1fr;">
-        <div>
+      <!-- ACTIVITIES 2, 3 & 6 (GROUPED INTO A BALANCED 3-CARD ROW SO NO AWKWARD BLANK SPACE) -->
+      <div class="text-activity-grid">
+        <article class="text-activity-card reveal">
           <p class="eyebrow">ACTIVITY 02</p>
-          <h2>Building with AI & Sandboxed Docker Environments</h2>
+          <h2>Building with AI & Docker Containers</h2>
           <p class="muted">We learnt how to structure clear, context-rich prompts to collaborate effectively with AI coding agents when generating and debugging software. To ensure safe and reproducible execution, we packaged our workspace inside Docker containers—learning how isolated environments prevent dependency conflicts and protect our host machines when testing AI-generated code.</p>
-        </div>
-      </article>
+        </article>
 
-      <!-- ACTIVITY 3 (TEXT ONLY) -->
-      <article class="activity reveal" style="grid-template-columns: 1fr;">
-        <div>
+        <article class="text-activity-card reveal">
           <p class="eyebrow">ACTIVITY 03</p>
           <h2>Web Development, Domains & Deployment</h2>
           <p class="muted">We built our team website from scratch using semantic HTML to structure content, media, and multi-page navigation. Alongside front-end coding, we learnt how Domain Name Systems (DNS) route web traffic across the internet and went through the full process of registering and configuring our own custom domain name.</p>
-        </div>
-      </article>
+        </article>
 
-      <!-- ACTIVITY 4 -->
+        <article class="text-activity-card reveal">
+          <p class="eyebrow">ACTIVITY 06</p>
+          <h2>Competitive Programming in Python</h2>
+          <p class="muted">We tackled algorithmic problem-solving under strict execution limits using Python. We learnt how to analyze Big-O time and space complexities to avoid Time Limit Exceeded (TLE) errors, applying techniques such as sorting, binary search, fast I/O, and optimal data structures to scale solutions to large inputs.</p>
+        </article>
+      </div>
+
+      <!-- ACTIVITY 4 (WITH IMAGE) -->
       <article class="activity reveal">
-        <img src="images/raspi.jpg" alt="Raspberry Pi sensors and display programming">
+        <img src="raspi.jpg" alt="Raspberry Pi sensors and display programming">
         <div>
           <p class="eyebrow">ACTIVITY 04</p>
           <h2>Raspberry Pi Systems, Sensors & Display Control</h2>
@@ -66,11 +108,11 @@
         </div>
       </article>
 
-      <!-- ACTIVITY 5 -->
+      <!-- ACTIVITY 5 (WITH 2 IMAGES) -->
       <article class="activity reveal">
-        <div class="activity-media-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-          <img src="images/jetarm.jpg" alt="JetArm robotic manipulator">
-          <img src="images/grabit.jpg" alt="JetArm grabbing target object">
+        <div class="activity-media-group">
+          <img src="jetarm.jpg" alt="JetArm robotic manipulator">
+          <img src="grabit.jpg" alt="JetArm grabbing target object">
         </div>
         <div>
           <p class="eyebrow">ACTIVITY 05</p>
@@ -79,18 +121,9 @@
         </div>
       </article>
 
-      <!-- ACTIVITY 6 (TEXT ONLY) -->
-      <article class="activity reveal" style="grid-template-columns: 1fr;">
-        <div>
-          <p class="eyebrow">ACTIVITY 06</p>
-          <h2>Competitive Programming & Algorithmic Efficiency in Python</h2>
-          <p class="muted">We tackled algorithmic problem-solving under strict execution limits using Python. We learnt how to analyze Big-O time and space complexities to avoid Time Limit Exceeded (TLE) errors, applying techniques such as sorting, binary search, fast I/O, and optimal data structures to scale solutions to large inputs.</p>
-        </div>
-      </article>
-
-      <!-- ACTIVITY 7 -->
+      <!-- ACTIVITY 7 (WITH IMAGE) -->
       <article class="activity reveal">
-        <img src="images/thymio.jpg" alt="Thymio robot state-based programming">
+        <img src="thymio.jpg" alt="Thymio robot state-based programming">
         <div>
           <p class="eyebrow">ACTIVITY 07</p>
           <h2>Thymio Robots: State Machines & Event-Driven Logic</h2>
