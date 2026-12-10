@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team 2 | Activities & Milestones</title>
+  <title>TEAMTWO | Workshop Timeline</title>
   <link rel="stylesheet" href="styles.css">
   <style>
-    /* Clean 3-column layout for text-only milestone cards */
+    /* Balanced 2-column row for AI & Docker + Website */
     .text-activity-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
-      margin: 48px 0;
+      margin: 40px 0;
     }
 
     .text-activity-card {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(128, 128, 128, 0.25);
       border-radius: 16px;
-      padding: 28px;
+      padding: 32px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -26,7 +26,21 @@
 
     .text-activity-card h2 {
       margin: 8px 0 12px 0;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
+    }
+
+    /* Full-width single highlight card below JetArm */
+    .text-activity-single {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      border-radius: 16px;
+      padding: 36px;
+      margin: 40px 0;
+    }
+
+    .text-activity-single h2 {
+      margin: 8px 0 12px 0;
+      font-size: 1.5rem;
     }
 
     /* Keeps the two JetArm photos clean and aligned */
@@ -48,7 +62,7 @@
 <body>
 
   <header class="nav">
-    <a class="brand" href="index.html">TEAM <span>2</span></a>
+    <a class="brand" href="index.html">TEAM<span>TWO</span></a>
     <button class="menu-toggle" aria-label="Toggle menu">☰</button>
     <nav>
       <a href="index.html">Home</a>
@@ -61,82 +75,82 @@
 
   <main>
     <section class="page-hero reveal">
-      <p class="eyebrow">03 / PROJECT TIMELINE</p>
-      <h1>Ideas into<br><em>action.</em></h1>
-      <p class="lead">A chronological log of Team 2's hands-on workshops, hardware labs, and coding sprints—from Physical AI and cloud robotics to embedded systems and competitive programming.</p>
+      <p class="eyebrow">03 / WORKSHOP TIMELINE</p>
+      <h1>From code to<br><em>real hardware.</em></h1>
+      <p class="lead">Everything we built, broke, and figured out along the way.</p>
     </section>
 
     <section class="section activity-list">
-      <!-- ACTIVITY 1 (WITH IMAGE) -->
+      <!-- PHYSICAL AI -->
       <article class="activity reveal">
-        <img src="images/bigrobot.jpg" alt="Physical AI and cloud robotics demonstration">
+        <img src="images/bigrobot.jpg" alt="Physical AI and cloud robotics demo">
         <div>
-          <p class="eyebrow">ACTIVITY 01 • DAY 01</p>
-          <h2>Physical AI & Cloud Robotics Infrastructure</h2>
-          <p class="muted">We explored how Physical AI bridges digital intelligence with real-world mechanical systems, examining live demonstrations of advanced robotic platforms. We learnt how cloud infrastructure offloads heavy compute tasks, enables scalable model training, and synchronizes fleet-wide updates to expand what physical robots can perceive and execute in real time.</p>
+          <p class="eyebrow">PHYSICAL AI</p>
+          <h2>Physical AI & Cloud Robotics</h2>
+          <p class="muted">We kicked things off by looking at how Physical AI actually works in the real world and checking out some pretty cool robot demos. We learnt how hooking robots up to cloud servers lets them handle heavy processing without needing massive onboard computers, making them way smarter and faster at reacting to what's around them.</p>
         </div>
       </article>
 
-      <!-- ACTIVITIES 2, 3 & 6 (GROUPED INTO A BALANCED 3-CARD ROW SO NO AWKWARD BLANK SPACE) -->
+      <!-- AI & DOCKER + WEB & DOMAINS -->
       <div class="text-activity-grid">
         <article class="text-activity-card reveal">
-          <p class="eyebrow">ACTIVITY 02</p>
-          <h2>Building with AI & Docker Containers</h2>
-          <p class="muted">We learnt how to structure clear, context-rich prompts to collaborate effectively with AI coding agents when generating and debugging software. To ensure safe and reproducible execution, we packaged our workspace inside Docker containers—learning how isolated environments prevent dependency conflicts and protect our host machines when testing AI-generated code.</p>
+          <p class="eyebrow">AI & DOCKER</p>
+          <h2>Building Safely with AI & Docker</h2>
+          <p class="muted">We learnt how to actually talk to AI properly by writing clear prompts so it gives us useful code instead of broken ones. More importantly, we learnt how to run everything inside Docker containers so we could test AI-generated code safely in an isolated box without messing up our own files.</p>
         </article>
 
         <article class="text-activity-card reveal">
-          <p class="eyebrow">ACTIVITY 03</p>
-          <h2>Web Development, Domains & Deployment</h2>
-          <p class="muted">We built our team website from scratch using semantic HTML to structure content, media, and multi-page navigation. Alongside front-end coding, we learnt how Domain Name Systems (DNS) route web traffic across the internet and went through the full process of registering and configuring our own custom domain name.</p>
-        </article>
-
-        <article class="text-activity-card reveal">
-          <p class="eyebrow">ACTIVITY 06</p>
-          <h2>Competitive Programming in Python</h2>
-          <p class="muted">We tackled algorithmic problem-solving under strict execution limits using Python. We learnt how to analyze Big-O time and space complexities to avoid Time Limit Exceeded (TLE) errors, applying techniques such as sorting, binary search, fast I/O, and optimal data structures to scale solutions to large inputs.</p>
+          <p class="eyebrow">WEB & DOMAINS</p>
+          <h2>Making Our Own Website</h2>
+          <p class="muted">We set up this site from the ground up using HTML to put all our pages, text, and photos together. We also learnt how domains and DNS actually point to a website behind the scenes, and went through the process of buying and setting up our own domain name.</p>
         </article>
       </div>
 
-      <!-- ACTIVITY 4 (WITH IMAGE) -->
+      <!-- HARDWARE (KEPT YOUR TEAMMATE'S VIDEO BUTTON) -->
       <article class="activity reveal">
-        <img src="images/raspi.jpg" alt="Raspberry Pi sensors and display programming">
+        <img src="images/raspi.jpg" alt="Raspberry Pi sensors and display">
         <div>
-          <p class="eyebrow">ACTIVITY 04</p>
-          <h2>Raspberry Pi Systems, Sensors & Display Control</h2>
-          <p class="muted">We navigated the Linux-based Raspberry Pi operating system via the command line and wrote Python scripts to interface directly with hardware peripherals. We learnt how to read real-time environmental inputs from external sensors and program the onboard display to output live status data and visual feedback.</p>
+          <p class="eyebrow">HARDWARE</p>
+          <h2>Programming the Raspberry Pi</h2>
+          <p class="muted">We got hands-on with the Raspberry Pi OS, navigating around the terminal and wiring the hardware. We learnt how to read live data from sensors and write code to control the display so it shows real-time info straight from the Pi.</p>
           <a class="button" href="videos/Rasberrypi.mp4" target="_blank" rel="noopener">Watch the video</a>
         </div>
       </article>
 
-      <!-- ACTIVITY 5 (WITH 2 IMAGES) -->
+      <!-- COMPUTER VISION -->
       <article class="activity reveal">
         <div class="activity-media-group">
-          <img src="images/jetarm.jpg" alt="JetArm robotic manipulator">
-          <img src="images/grabit.jpg" alt="JetArm grabbing target object">
+          <img src="images/jetarm.jpg" alt="JetArm robotic arm">
+          <img src="images/grabit.jpg" alt="JetArm grabbing an object">
         </div>
         <div>
-          <p class="eyebrow">ACTIVITY 05</p>
-          <h2>JetArm Robotics, CNNs & Confusion Matrices</h2>
-          <p class="muted">We operated the JetArm robotic manipulator to perform vision-guided pick-and-place tasks powered by Convolutional Neural Networks (CNNs). Beyond running inference, we learnt how to evaluate computer vision accuracy using confusion matrices—analyzing true positives, false positives, and misclassifications to understand where and why a model struggles.</p>
+          <p class="eyebrow">COMPUTER VISION</p>
+          <h2>JetArm Robot & AI Models</h2>
+          <p class="muted">We controlled the JetArm robotic arm to spot and grab objects using Convolutional Neural Networks trained on labelled data. Alongside getting the arm to pick things up, we learnt how to read confusion matrices to see how accurate the vision model really was by spotting where it got confused and why it misidentified certain targets.</p>
         </div>
       </article>
 
-      <!-- ACTIVITY 7 (WITH IMAGE) -->
+      <!-- PYTHON & ALGORITHMS (MOVED BELOW JETARM AS SINGLE CARD) -->
+      <article class="text-activity-single reveal">
+        <p class="eyebrow">PYTHON & ALGORITHMS</p>
+        <h2>Competitive Programming in Python</h2>
+        <p class="muted">Using Python, we learnt how to calculate time complexity so our programs don't time out on huge inputs, picking up tricks like sorting optimisations, binary search, and faster input handling to make our solutions run way quicker.</p>
+      </article>
+
+      <!-- ROBOTICS -->
       <article class="activity reveal">
-        <img src="images/thymio.jpg" alt="Thymio robot state-based programming">
+        <img src="images/thymio.jpg" alt="Thymio robot state programming">
         <div>
-          <p class="eyebrow">ACTIVITY 07</p>
-          <h2>Thymio Robots: State Machines & Event-Driven Logic</h2>
-          <p class="muted">We programmed autonomous behaviors on Thymio mobile robots using finite state machines and event-driven architecture. We learnt how to define distinct operational states—such as searching, avoiding obstacles, or stopping on black surfaces—and configure sensor thresholds that trigger clean state transitions whenever specific physical conditions are met.</p>
+          <p class="eyebrow">ROBOTICS</p>
+          <h2>Thymio</h2>
+          <p class="muted">We programmed Thymio robots by breaking their behavior down into clear states such as moving forward, dodging obstacles, or stopping on a black line. We learnt how to set up sensor conditions that trigger switches from one state to another the exact moment the robot detects something in its path.</p>
         </div>
       </article>
     </section>
   </main>
 
   <footer>
-    <a class="brand" href="index.html">TEAM <span>2</span></a>
-    <p>© 2026 Team 2</p>
+    <a class="brand" href="index.html">TEAM<span>TWO</span></a>
   </footer>
 
   <script src="script.js"></script>
