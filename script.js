@@ -76,6 +76,21 @@ if (lightbox) {
   });
 }
 
+// Challenge photo previews (selected images remain local to this browser session)
+document.querySelectorAll(".challenge-photo-input").forEach(input => {
+  input.addEventListener("change", () => {
+    const preview = input.closest(".challenge-upload").querySelector(".challenge-photos");
+    [...input.files].filter(file => file.type.startsWith("image/")).forEach(file => {
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      img.alt = file.name;
+      img.title = file.name;
+      preview.appendChild(img);
+    });
+    input.value = "";
+  });
+});
+
 // Escape key closes popups
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
