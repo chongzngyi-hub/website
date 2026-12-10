@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gallery</title><link rel="stylesheet" href="styles.css"></head><body>
+<header class="nav"><a class="brand" href="index.html">OUR<span>TEAM.</span></a><button class="menu-toggle" aria-label="Toggle menu">☰</button><nav><a href="index.html">Home</a><a href="team.html">Team</a><a href="activities.html">Activities</a><a href="problems.html">Challenges</a><a class="active" href="gallery.html">Gallery</a></nav></header>
+<main><section class="page-hero reveal"><p class="eyebrow">05 / MOMENTS CAPTURED</p><h1>Life in<br><em>frames.</em></h1><p class="lead">Click a photo to view it full screen. You can also select images from your device to preview them in this gallery.</p></section>
+<section class="section"><div class="upload-row"><label class="button upload-button">＋ Add photos to preview<input id="photo-upload" type="file" accept="image/*" multiple hidden></label><p class="muted small">Preview only: selected images stay in your browser and aren't uploaded to GitHub.</p></div>
+<div class="gallery-grid" id="gallery-grid">
+<button class="gallery-tile reveal" data-src="images/photo1.jpg"><img src="images/photo1.jpg" alt="Photo one"><span>Moment 01</span></button>
+<button class="gallery-tile reveal" data-src="images/photo2.jpg"><img src="images/photo2.jpg" alt="Photo two"><span>Moment 02</span></button>
+<button class="gallery-tile reveal" data-src="images/photo3.jpg"><img src="images/photo3.jpg" alt="Photo three"><span>Moment 03</span></button>
+<button class="gallery-tile reveal" data-src="images/photo4.jpg"><img src="images/photo4.jpg" alt="Photo four"><span>Moment 04</span></button>
+<button class="gallery-tile reveal" data-src="images/photo5.jpg"><img src="images/photo5.jpg" alt="Photo five"><span>Moment 05</span></button>
+<button class="gallery-tile reveal" data-src="images/photo6.jpg"><img src="images/photo6.jpg" alt="Photo six"><span>Moment 06</span></button>
+</div></section>
+<section class="section"><p class="eyebrow">VIDEO / OUR STORY IN MOTION</p><h2 class="section-title">Watch our journey.</h2><div class="video-frame"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Team video" allowfullscreen></iframe></div><p class="muted small">Replace VIDEO_ID with your YouTube video ID, or use a local video file with the HTML video element (instructions in README).</p></section></main>
+<div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" aria-label="Close image">×</button><button class="lightbox-prev" aria-label="Previous image">‹</button><img id="lightbox-img" src="" alt="Enlarged gallery photo"><button class="lightbox-next" aria-label="Next image">›</button></div>
+<footer><a class="brand" href="index.html">OUR<span>TEAM.</span></a><p>Made with purpose, together.</p><p>© 2026 Your Team Name</p></footer><script src="script.js"></script></body></html>
