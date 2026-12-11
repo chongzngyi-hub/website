@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEAMTWO | Workshop Timeline</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Balanced 2-column row for AI & Docker + Website */
+    .text-activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin: 40px 0;
+    }
+
+    .text-activity-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .text-activity-card h2 {
+      margin: 8px 0 12px 0;
+      font-size: 1.4rem;
+    }
+
+    /* Full-width single highlight card below JetArm */
+    .text-activity-single {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      border-radius: 16px;
+      padding: 36px;
+      margin: 40px 0;
+    }
+
+    .text-activity-single h2 {
+      margin: 8px 0 12px 0;
+      font-size: 1.5rem;
+    }
+
+    /* Keeps the two JetArm photos clean and aligned */
+    .activity-media-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .activity-media-group img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="brand" href="index.html">TEAM<span>TWO</span></a>
+    <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="team.html">Team</a>
+      <a class="active" href="activities.html">Activities</a>
+      <a href="problems.html">Challenges</a>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero reveal">
+      <p class="eyebrow">03 / WORKSHOP TIMELINE</p>
+      <h1>From code to<br><em>real hardware.</em></h1>
+      <p class="lead">Everything we built, broke, and figured out along the way.</p>
+    </section>
+
+    <section class="section activity-list">
+      <!-- PHYSICAL AI -->
+      <article class="activity reveal">
+        <img src="images/bigrobot.jpg" alt="Physical AI and cloud robotics demo">
+        <div>
+          <p class="eyebrow">PHYSICAL AI</p>
+          <h2>Physical AI & Cloud Robotics</h2>
+          <p class="muted">We kicked things off by looking at how Physical AI actually works in the real world and checking out some pretty cool robot demos. We learnt how hooking robots up to cloud servers lets them handle heavy processing without needing massive onboard computers, making them way smarter and faster at reacting to what's around them.</p>
+        </div>
+      </article>
+
+      <!-- AI & DOCKER + WEB & DOMAINS -->
+      <div class="text-activity-grid">
+        <article class="text-activity-card reveal">
+          <p class="eyebrow">AI & DOCKER</p>
+          <h2>Building Safely with AI & Docker</h2>
+          <p class="muted">We learnt how to actually talk to AI properly by writing clear prompts so it gives us useful code instead of broken ones. More importantly, we learnt how to run everything inside Docker containers so we could test AI-generated code safely in an isolated box without messing up our own files.</p>
+        </article>
+
+        <article class="text-activity-card reveal">
+          <p class="eyebrow">WEB & DOMAINS</p>
+          <h2>Making Our Own Website</h2>
+          <p class="muted">We set up this site from the ground up using HTML to put all our pages, text, and photos together. We also learnt how domains and DNS actually point to a website behind the scenes, and went through the process of buying and setting up our own domain name.</p>
+        </article>
+      </div>
+
+      <!-- HARDWARE (KEPT YOUR TEAMMATE'S VIDEO BUTTON) -->
+      <article class="activity reveal">
+        <img src="images/raspi.jpg" alt="Raspberry Pi sensors and display">
+        <div>
+          <p class="eyebrow">HARDWARE</p>
+          <h2>Programming the Raspberry Pi</h2>
+          <p class="muted">We got hands-on with the Raspberry Pi OS, navigating around the terminal and wiring the hardware. We learnt how to read live data from sensors and write code to control the display so it shows real-time info straight from the Pi.</p>
+          <a class="button" href="videos/Rasberrypi.mp4" target="_blank" rel="noopener">Watch the video</a>
+        </div>
+      </article>
+
+      <!-- COMPUTER VISION -->
+      <article class="activity reveal">
+        <div class="activity-media-group">
+          <img src="images/jetarm.jpg" alt="JetArm robotic arm">
+          <img src="images/grabit.jpg" alt="JetArm grabbing an object">
+        </div>
+        <div>
+          <p class="eyebrow">COMPUTER VISION</p>
+          <h2>JetArm Robot & AI Models</h2>
+          <p class="muted">We controlled the JetArm robotic arm to spot and grab objects using Convolutional Neural Networks trained on labelled data. Alongside getting the arm to pick things up, we learnt how to read confusion matrices to see how accurate the vision model really was by spotting where it got confused and why it misidentified certain targets.</p>
+        </div>
+      </article>
+
+      <!-- PYTHON & ALGORITHMS (MOVED BELOW JETARM AS SINGLE CARD) -->
+      <article class="text-activity-single reveal">
+        <p class="eyebrow">PYTHON & ALGORITHMS</p>
+        <h2>Competitive Programming in Python</h2>
+        <p class="muted">Using Python, we learnt how to calculate time complexity so our programs don't time out on huge inputs, picking up tricks like sorting optimisations, binary search, and faster input handling to make our solutions run way quicker.</p>
+      </article>
+
+      <!-- ROBOTICS -->
+      <article class="activity reveal">
+        <img src="images/thymio.jpg" alt="Thymio robot state programming">
+        <div>
+          <p class="eyebrow">ROBOTICS</p>
+          <h2>Thymio</h2>
+          <p class="muted">We programmed Thymio robots by breaking their behavior down into clear states such as moving forward, dodging obstacles, or stopping on a black line. We learnt how to set up sensor conditions that trigger switches from one state to another the exact moment the robot detects something in its path.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="index.html">TEAM<span>TWO</span></a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
