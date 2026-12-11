@@ -18,6 +18,24 @@ const revealObserver = new IntersectionObserver(entries => {
 document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
 // Team profile popups
+const teamLightbox = document.getElementById("team-lightbox");
+if (teamLightbox) {
+  const enlargedImage = document.getElementById("team-lightbox-img");
+  const closeTeamLightbox = () => {
+    teamLightbox.classList.remove("open");
+    teamLightbox.setAttribute("aria-hidden", "true");
+  };
+  document.querySelectorAll(".person > img").forEach(image => image.addEventListener("click", event => {
+    event.stopPropagation();
+    enlargedImage.src = image.src;
+    enlargedImage.alt = image.alt;
+    teamLightbox.classList.add("open");
+    teamLightbox.setAttribute("aria-hidden", "false");
+  }));
+  teamLightbox.querySelector(".lightbox-close").addEventListener("click", closeTeamLightbox);
+  teamLightbox.addEventListener("click", event => { if (event.target === teamLightbox) closeTeamLightbox(); });
+}
+
 const profileModal = document.getElementById("profile-modal");
 if (profileModal) {
   const close = profileModal.querySelector(".modal-close");
@@ -75,21 +93,6 @@ if (lightbox) {
     upload.value = "";
   });
 }
-
-// Challenge photo previews (selected images remain local to this browser session)
-document.querySelectorAll(".challenge-photo-input").forEach(input => {
-  input.addEventListener("change", () => {
-    const preview = input.closest(".challenge-upload").querySelector(".challenge-photos");
-    [...input.files].filter(file => file.type.startsWith("image/")).forEach(file => {
-      const img = document.createElement("img");
-      img.src = URL.createObjectURL(file);
-      img.alt = file.name;
-      img.title = file.name;
-      preview.appendChild(img);
-    });
-    input.value = "";
-  });
-});
 
 // Escape key closes popups
 document.addEventListener("keydown", e => {
